@@ -7,6 +7,8 @@ VERSION HISTORY
 ----
 - Add option to support unstructured sources (-sourceflat)
 - Add option to use specific source file extension (-sourceextension, default: .hgt.zip)
+- Add option to set minimal elevation (-first, default: none)
+  Can be used to avoid contour lines as sea level
 - Redesign index file to support flat sources and avoid serialization of SrtmIndex class
   (insecure BinaryFormatter will break update to .net 8)
 - Suppress error for index recreation with parameter -i without bounds specified
@@ -69,7 +71,7 @@ VERSION HISTORY
 - improved error handling on network errors.
 - fixed possible Exception on network errors.
 - fixed missing "timestamp" XML attribute on exports which were made with the -large option.
-- fixed missing "lon" / "lat" XML attribute when nodes were at 0° longitude or latitude.
+- fixed missing "lon" / "lat" XML attribute when nodes were at 0ï¿½ longitude or latitude.
 - do not crash when bounds were not specified by the user.
 
 1.8 ext

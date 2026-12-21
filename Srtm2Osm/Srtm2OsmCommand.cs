@@ -292,6 +292,10 @@ namespace Srtm2Osm
 
                         continue;
 
+                    case Srtm2OsmCommandOption.SetMinElevation:
+                        setMinElevation = double.Parse (option.Parameters[0], CultureInfo.InvariantCulture);
+                        continue;
+
                     case Srtm2OsmCommandOption.Categories:
                         majorFactor = double.Parse (option.Parameters[0], CultureInfo.InvariantCulture);
                         mediumFactor = double.Parse (option.Parameters[1], CultureInfo.InvariantCulture);
