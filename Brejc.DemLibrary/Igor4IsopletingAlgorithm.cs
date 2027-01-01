@@ -296,6 +296,24 @@ namespace Brejc.DemLibrary
 
                         x = oldStartingX;
                         y = oldStartingY;
+
+                        if (isohypseMovements.Movements.Count > 0)
+                        {
+                            lastMovement = isohypseMovements.Movements[isohypseMovements.Movements.Count - 1];
+                            lastX = x;
+                            lastY = y;
+                            switch (lastMovement)
+                            {
+                                case IsohypseMovement.East:  lastX--; break;
+                                case IsohypseMovement.West:  lastX++; break;
+                                case IsohypseMovement.North: lastY++; break;
+                                case IsohypseMovement.South: lastY--; break;
+                            }
+                        }
+                        else
+                        {
+                            lastMovement = IsohypseMovement.None;
+                        }
                     }
                     else
                         // we have, so we can exit
@@ -403,7 +421,12 @@ namespace Brejc.DemLibrary
                 }
 
                 if (movementFound == false)
+                {
+                    if (foundOneEnd && currentCellMovement == IsohypseMovement.None)
+                        break;
+                
                     throw new NotImplementedException ();
+                }
             }
 
             return isohypseMovements;
