@@ -68,12 +68,24 @@ namespace Brejc.DemLibrary
             // make sure the cache directory exists
             Directory.CreateDirectory (CachePath);
 
-            // first create a list of geographicals cells which constitute the specified area
+            // create elevation data points first
+            int west = CalculateCellPosition (bounds.MinX);
+            int south = CalculateCellPosition (bounds.MinY);
+            int east = CalculateCellPosition (bounds.MaxX);
+            int north = CalculateCellPosition (bounds.MaxY);
+            
+            // determine required cells based on actual raster positions
+            int minLat = (int)Math.Floor (south / 1200.0);
+            int maxLat = (int)Math.Floor (north / 1200.0);
+            int minLon = (int)Math.Floor (west / 1200.0);
+            int maxLon = (int)Math.Floor (east / 1200.0);
+
+            // create a list of geographical cells which constitute the specified area
             IDictionary<int, Srtm3Cell> cellsToUse = new Dictionary<int, Srtm3Cell> ();
 
-            for (int lat = CalculateCellDegrees (bounds.MinY); lat <= CalculateCellDegrees (bounds.MaxY); lat++)
+            for (int lat = minLat; lat <= maxLat; lat++)
             {
-                for (int lng = CalculateCellDegrees (bounds.MinX); lng <= CalculateCellDegrees (bounds.MaxX); lng++)
+                for (int lng = minLon; lng <= maxLon; lng++)
                 {
                     Srtm3Cell cell = new Srtm3Cell ((Int16)lng, (Int16)lat);
                     cellsToUse.Add (Srtm3Cell.CalculateCellKey (cell), cell);
@@ -147,11 +159,6 @@ namespace Brejc.DemLibrary
             }
  
             // create elevation data
-            int west, south, east, north;
-            west = CalculateCellPosition (bounds.MinX);
-            south = CalculateCellPosition (bounds.MinY);
-            east = CalculateCellPosition (bounds.MaxX);
-            north = CalculateCellPosition (bounds.MaxY);
 
             int width = east - west + 1;
             int height = north - south + 1;
@@ -216,18 +223,6 @@ namespace Brejc.DemLibrary
             return (int)(angle * 1200 + 1.5);
         }
 
-        /// <summary>
-        /// For a given latitude or longitude angle calculates integer degrees value of the cell to which the angle belongs.
-        /// </summary>
-        /// <param name="angle">The angle.</param>
-        /// <returns>Integer degrees value of the cell to which the angle belongs</returns>
-        static public int CalculateCellDegrees (double angle)
-        {
-            if (angle >= 0)
-                return Angular.GetDegrees (angle);
-
-            return Angular.GetDegreesFloor (angle);
-        }
 
         private SrtmIndex index;
 

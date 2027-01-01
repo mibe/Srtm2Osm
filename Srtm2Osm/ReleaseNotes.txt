@@ -13,6 +13,7 @@ VERSION HISTORY
 - Cleanup Code of Srtm2OsmCommand
   - extract methods to set source and bounds
   - adjust data types (Double => double, Int16 => short)
+- Fix fake contour generation (issue #14)
 
 1.16
 ----
